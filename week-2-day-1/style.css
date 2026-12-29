@@ -1,0 +1,120 @@
+
+/* CSS VARIABLES - LIGHT THEME */
+
+:root {
+    --bg-color: #f4f4f4;
+    --text-color: #222;
+    --nav-color: white;
+    --accent-color: #6c63ff;
+}
+
+/* DARK THEME */
+
+body:has(#theme:checked) {
+    --bg-color: #181818;
+    --text-color: white;
+    --nav-color: #292929;
+    --accent-color: #a29bfe;
+}
+
+/* GENERAL STYLING */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    background: var(--nav-color);
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin: 10px;
+}
+
+/* SECTIONS */
+
+.section {
+    min-height: 80vh;
+    padding: 40px;
+    text-align: center;
+}
+
+/* PSEUDO ELEMENTS */
+
+h1::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--accent-color);
+    margin: 15px auto;
+}
+
+h2::before {
+    content: "✦ ";
+    color: var(--accent-color);
+}
+
+/* LOADING SPINNER */
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #ccc;
+    border-top: 5px solid var(--accent-color);
+    border-radius: 50%;
+    margin: 30px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* PROGRESS BAR */
+
+.progress-container {
+    width: 70%;
+    height: 15px;
+    background: #ccc;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--accent-color);
+    animation: progress 3s ease-in-out infinite alternate;
+}
+
+@keyframes progress {
+    from {
+        width: 10%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
